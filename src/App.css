@@ -1,0 +1,273 @@
+
+:root {
+  font-family: Arial, Helvetica, sans-serif;
+  color: #292d28;
+  background: #f7f6f2;
+  font-synthesis: none;
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  min-width: 320px;
+  min-height: 100vh;
+}
+
+button {
+  font: inherit;
+  cursor: pointer;
+}
+
+button:focus-visible {
+  outline: 3px solid #9aab8c;
+  outline-offset: 2px;
+}
+
+.app-layout {
+  display: flex;
+  min-height: 100vh;
+  background: #f7f6f2;
+}
+
+.sidebar {
+  width: 250px;
+  min-width: 250px;
+  min-height: 100vh;
+  padding: 32px 20px;
+  background: #e9e8df;
+  border-right: 1px solid #d9d8cf;
+}
+
+.app-brand {
+  padding: 0 12px 30px;
+}
+
+.app-brand h1 {
+  margin: 0;
+  font-size: 28px;
+  font-weight: 700;
+  letter-spacing: -1px;
+}
+
+.app-brand p {
+  margin: 8px 0 0;
+  color: #73766b;
+  font-size: 13px;
+}
+
+.main-navigation {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.nav-item {
+  width: 100%;
+  padding: 13px 14px;
+  border: none;
+  border-radius: 8px;
+  background: transparent;
+  color: #51564c;
+  text-align: left;
+  font-size: 15px;
+  transition: background 0.15s ease;
+}
+
+.nav-item:hover {
+  background: #deded3;
+}
+
+.nav-item.active {
+  background: #d5dacb;
+  color: #374334;
+  font-weight: 600;
+}
+
+.main-area {
+  flex: 1;
+  min-width: 0;
+  padding: 38px 48px;
+}
+
+.top-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding-bottom: 28px;
+  border-bottom: 1px solid #e5e3dc;
+}
+
+.eyebrow {
+  margin: 0 0 8px;
+  color: #85877d;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 1.5px;
+}
+
+.top-header h1 {
+  margin: 0;
+  font-size: 32px;
+  font-weight: 600;
+  letter-spacing: -1px;
+}
+
+.planning-navigation {
+  display: flex;
+  gap: 28px;
+  margin-top: 26px;
+  border-bottom: 1px solid #e5e3dc;
+}
+
+.planning-tab {
+  padding: 14px 2px;
+  border: none;
+  border-bottom: 3px solid transparent;
+  background: transparent;
+  color: #77796f;
+  font-size: 14px;
+}
+
+.planning-tab:hover {
+  color: #41473d;
+}
+
+.planning-tab.selected {
+  border-bottom-color: #7b8b6e;
+  color: #41473d;
+  font-weight: 600;
+}
+
+.page-content {
+  max-width: 1100px;
+  padding-top: 30px;
+}
+
+.day-navigation {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 22px;
+}
+
+.day-navigation button {
+  padding: 9px 15px;
+  border: 1px solid #deddd5;
+  border-radius: 7px;
+  background: #fff;
+  color: #51564c;
+  font-size: 13px;
+}
+
+.day-navigation button:hover {
+  background: #efeee8;
+}
+
+.page-content h2 {
+  margin: 0 0 24px;
+  font-size: 25px;
+  font-weight: 600;
+  letter-spacing: -0.5px;
+}
+
+.empty-state {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  padding: 36px;
+  border: 1px solid #e5e3dc;
+  border-radius: 12px;
+  background: #fff;
+}
+
+.empty-state h3 {
+  margin: 0 0 10px;
+  font-size: 20px;
+  font-weight: 600;
+}
+
+.empty-state p,
+.page-content > p {
+  margin: 0 0 22px;
+  color: #77796f;
+  font-size: 14px;
+  line-height: 1.6;
+}
+
+.primary-button {
+  padding: 11px 18px;
+  border: none;
+  border-radius: 7px;
+  background: #78896d;
+  color: #fff;
+  font-size: 14px;
+  font-weight: 600;
+}
+
+.primary-button:hover {
+  background: #65775b;
+}
+
+@media (max-width: 800px) {
+  .sidebar {
+    width: 190px;
+    min-width: 190px;
+    padding: 24px 12px;
+  }
+
+  .main-area {
+    padding: 28px 24px;
+  }
+}
+
+@media (max-width: 600px) {
+  .app-layout {
+    flex-direction: column;
+  }
+
+  .sidebar {
+    width: 100%;
+    min-width: 0;
+    min-height: auto;
+    padding: 18px;
+    border-right: none;
+    border-bottom: 1px solid #d9d8cf;
+  }
+
+  .app-brand {
+    padding: 0 8px 16px;
+  }
+
+  .main-navigation {
+    flex-direction: row;
+    flex-wrap: wrap;
+  }
+
+  .nav-item {
+    width: auto;
+    padding: 10px 12px;
+  }
+
+  .main-area {
+    padding: 24px 18px;
+  }
+
+  .top-header h1 {
+    font-size: 27px;
+  }
+
+  .planning-navigation {
+    gap: 16px;
+    overflow-x: auto;
+  }
+
+  .empty-state {
+    padding: 24px;
+  }
+}
