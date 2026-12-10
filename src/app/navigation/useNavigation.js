@@ -5,16 +5,10 @@ import {
   readLocalStorage,
   writeLocalStorage,
 } from '../../data/storage/localStorage'
+import { MODULE_LABELS } from '../moduleRegistry/moduleRegistry'
 
-export const sections = [
-  'Home',
-  'Planning',
-  'Bible & Study',
-  'Books & Reading',
-  'Journal & Notes',
-  'Kitchen',
-  'Household',
-]
+// Keep this export so existing imports remain compatible.
+export const sections = MODULE_LABELS
 
 export default function useNavigation() {
   const [section, setSection] = useState('Home')

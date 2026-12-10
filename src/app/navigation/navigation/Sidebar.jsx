@@ -1,9 +1,5 @@
 
-const planningTabs = [
-  'Daily Planner',
-  'Monthly Calendar',
-  'Tasks',
-]
+import { PLANNING_TABS } from '../../moduleRegistry/moduleRegistry'
 
 export default function Sidebar({
   sidebarIsOpen,
@@ -107,7 +103,7 @@ export default function Sidebar({
 
                   {isPlanning && isExpanded && (
                     <div className="navigation-submenu">
-                      {planningTabs.map((tab) => (
+                      {PLANNING_TABS.map((tab) => (
                         <button
                           type="button"
                           key={tab}
