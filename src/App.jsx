@@ -10,12 +10,10 @@ import useAppointments from './modules/planning/hooks/useAppointments'
 import useCalendarClick from './modules/planning/hooks/useCalendarClick'
 import useCalendarDrag from './modules/planning/hooks/useCalendarDrag'
 import usePlannerNavigation from './modules/planning/hooks/usePlannerNavigation'
-import HomeView from './modules/home/components/HomeView'
-import SettingsView from './modules/settings/components/SettingsView'
 import Sidebar from './app/navigation/navigation/Sidebar'
-import AppLayout from './app/navigation/layout/AppLayout'
+import AppLayout from "./app/layout/AppLayout";
 import useNavigation from './app/navigation/useNavigation'
-
+import ModuleRenderer from './app/ModuleRenderer'
 
 
 
@@ -177,135 +175,102 @@ const {
     plannerDate,
   })
 
-
-    function renderContent() {
-    if (section === 'Planning') {
-
-      if (planningTab === 'Daily Planner') {
-        return (
-          <DailyPlanner
-            plannerDate={plannerDate}
-            plannerView={plannerView}
-            setPlannerView={setPlannerView}
-            plannerViewMenuOpen={plannerViewMenuOpen}
-            setPlannerViewMenuOpen={setPlannerViewMenuOpen}
-            dateLabel={dateLabel}
-            getPlannerDates={getPlannerDates}
-            changePlannerRange={changePlannerRange}
-            goToToday={goToToday}
-            openNewAppointment={openNewAppointment}
-            appointments={appointments}
-            tasks={tasks}
-            choreScheduleSettings={choreScheduleSettings}
-            scheduledChoresForPlannerDate={scheduledChoresForPlannerDate}
-            dailyTasksForPlannerDate={dailyTasksForPlannerDate}
-            toggleTaskForPlannerDate={toggleTaskForPlannerDate}
-            handleAllDayDrop={handleAllDayDrop}
-            handleAppointmentDragStart={handleAppointmentDragStart}
-            handleTimelineDrop={handleTimelineDrop}
-            handleChoreDragStart={handleChoreDragStart}
-            openEditAppointment={openEditAppointment}
-          />
-        )
-      }
-if (planningTab === 'Monthly Calendar') {
-  return (
-    <MonthlyCalendar
-      calendarDate={calendarDate}
-      setCalendarDate={setCalendarDate}
-      appointments={appointments}
-      setAppointments={setAppointments}
-      setSelectedDate={setSelectedDate}
-      setPlanningTab={setPlanningTab}
-      addDiagnostic={addDiagnostic}
-      handleCalendarAppointmentClick={handleCalendarAppointmentClick}
-      clearCalendarClickTimeout={clearCalendarClickTimeout}
-      openEditAppointment={openEditAppointment}
-      handleAppointmentDragStart={handleAppointmentDragStart}
-    />
-  )
-}
-
-return (
-  <TasksView
-    tasks={tasks}
-    setTasks={setTasks}
-    newTaskTitle={newTaskTitle}
-    setNewTaskTitle={setNewTaskTitle}
-    taskModalOpen={taskModalOpen}
-    setTaskModalOpen={setTaskModalOpen}
-    editingTaskId={editingTaskId}
-    setEditingTaskId={setEditingTaskId}
-    taskImportance={taskImportance}
-    setTaskImportance={setTaskImportance}
-    taskDate={taskDate}
-    setTaskDate={setTaskDate}
-    taskRepeat={taskRepeat}
-    setTaskRepeat={setTaskRepeat}
-    taskRepeatInterval={taskRepeatInterval}
-    setTaskRepeatInterval={setTaskRepeatInterval}
-    taskDuration={taskDuration}
-    setTaskDuration={setTaskDuration}
-    taskNotes={taskNotes}
-    setTaskNotes={setTaskNotes}
-    choreCategories={choreCategories}
-    newChoreCategoryName={newChoreCategoryName}
-    setNewChoreCategoryName={setNewChoreCategoryName}
-    addChoreCategory={addChoreCategory}
-    expandedChoreCategory={expandedChoreCategory}
-    setExpandedChoreCategory={setExpandedChoreCategory}
-    categoryToDelete={categoryToDelete}
-    setCategoryToDelete={setCategoryToDelete}
-    categoryToRename={categoryToRename}
-    setCategoryToRename={setCategoryToRename}
-    renameCategoryName={renameCategoryName}
-    setRenameCategoryName={setRenameCategoryName}
-    renameChoreCategory={renameChoreCategory}
-    deleteChoreCategory={deleteChoreCategory}
-    taskClassification={taskClassification}
-    setTaskClassification={setTaskClassification}
-    openTaskDetails={openTaskDetails}
-    closeTaskDetails={closeTaskDetails}
-    openTaskEditor={openTaskEditor}
-    selectedTask={selectedTask}
-    addTask={addTask}
-    startTaskTimer={startTaskTimer}
-    finishTaskTimer={finishTaskTimer}
-  />
-)
-}
-
-if (section === 'Home') {
-  return (
-    <HomeView
-      setSection={setSection}
-      setPlanningTab={setPlanningTab}
-    />
-  )
-}
-
-
-if (section === 'Settings') {
-  return (
-    <SettingsView
-      navigationOrder={navigationOrder}
-      hiddenNavigationItems={hiddenNavigationItems}
-      moveNavigationItem={moveNavigationItem}
-      toggleNavigationItem={toggleNavigationItem}
-      resetNavigationSettings={resetNavigationSettings}
-      choreScheduleSettings={choreScheduleSettings}
-      setChoreScheduleSettings={setChoreScheduleSettings}
-    />
-  )
-}
-
+function renderPlanningContent() {
+  if (planningTab === 'Daily Planner') {
     return (
-      <div className="page-content">
-        <h2>{section}</h2>
-        <p>This section will be built as part of your app.</p>
-      </div>
+      <DailyPlanner
+        plannerDate={plannerDate}
+        plannerView={plannerView}
+        setPlannerView={setPlannerView}
+        plannerViewMenuOpen={plannerViewMenuOpen}
+        setPlannerViewMenuOpen={setPlannerViewMenuOpen}
+        dateLabel={dateLabel}
+        getPlannerDates={getPlannerDates}
+        changePlannerRange={changePlannerRange}
+        goToToday={goToToday}
+        openNewAppointment={openNewAppointment}
+        appointments={appointments}
+        tasks={tasks}
+        choreScheduleSettings={choreScheduleSettings}
+        scheduledChoresForPlannerDate={scheduledChoresForPlannerDate}
+        dailyTasksForPlannerDate={dailyTasksForPlannerDate}
+        toggleTaskForPlannerDate={toggleTaskForPlannerDate}
+        handleAllDayDrop={handleAllDayDrop}
+        handleAppointmentDragStart={handleAppointmentDragStart}
+        handleTimelineDrop={handleTimelineDrop}
+        handleChoreDragStart={handleChoreDragStart}
+        openEditAppointment={openEditAppointment}
+      />
     )
   }
+
+  if (planningTab === 'Monthly Calendar') {
+    return (
+      <MonthlyCalendar
+        calendarDate={calendarDate}
+        setCalendarDate={setCalendarDate}
+        appointments={appointments}
+        setAppointments={setAppointments}
+        setSelectedDate={setSelectedDate}
+        setPlanningTab={setPlanningTab}
+        addDiagnostic={addDiagnostic}
+        handleCalendarAppointmentClick={handleCalendarAppointmentClick}
+        clearCalendarClickTimeout={clearCalendarClickTimeout}
+        openEditAppointment={openEditAppointment}
+        handleAppointmentDragStart={handleAppointmentDragStart}
+      />
+    )
+  }
+
+  return (
+    <TasksView
+      tasks={tasks}
+      setTasks={setTasks}
+      newTaskTitle={newTaskTitle}
+      setNewTaskTitle={setNewTaskTitle}
+      taskModalOpen={taskModalOpen}
+      setTaskModalOpen={setTaskModalOpen}
+      editingTaskId={editingTaskId}
+      setEditingTaskId={setEditingTaskId}
+      taskImportance={taskImportance}
+      setTaskImportance={setTaskImportance}
+      taskDate={taskDate}
+      setTaskDate={setTaskDate}
+      taskRepeat={taskRepeat}
+      setTaskRepeat={setTaskRepeat}
+      taskRepeatInterval={taskRepeatInterval}
+      setTaskRepeatInterval={setTaskRepeatInterval}
+      taskDuration={taskDuration}
+      setTaskDuration={setTaskDuration}
+      taskNotes={taskNotes}
+      setTaskNotes={setTaskNotes}
+      choreCategories={choreCategories}
+      newChoreCategoryName={newChoreCategoryName}
+      setNewChoreCategoryName={setNewChoreCategoryName}
+      addChoreCategory={addChoreCategory}
+      expandedChoreCategory={expandedChoreCategory}
+      setExpandedChoreCategory={setExpandedChoreCategory}
+      categoryToDelete={categoryToDelete}
+      setCategoryToDelete={setCategoryToDelete}
+      categoryToRename={categoryToRename}
+      setCategoryToRename={setCategoryToRename}
+      renameCategoryName={renameCategoryName}
+      setRenameCategoryName={setRenameCategoryName}
+      renameChoreCategory={renameChoreCategory}
+      deleteChoreCategory={deleteChoreCategory}
+      taskClassification={taskClassification}
+      setTaskClassification={setTaskClassification}
+      openTaskDetails={openTaskDetails}
+      closeTaskDetails={closeTaskDetails}
+      openTaskEditor={openTaskEditor}
+      selectedTask={selectedTask}
+      addTask={addTask}
+      startTaskTimer={startTaskTimer}
+      finishTaskTimer={finishTaskTimer}
+    />
+  )
+}
+
 
 
 return (
@@ -327,7 +292,19 @@ return (
       />
     }
   >
-    {renderContent()}
+<ModuleRenderer
+  section={section}
+  planningContent={renderPlanningContent()}
+  setSection={setSection}
+  setPlanningTab={setPlanningTab}
+  navigationOrder={navigationOrder}
+  hiddenNavigationItems={hiddenNavigationItems}
+  moveNavigationItem={moveNavigationItem}
+  toggleNavigationItem={toggleNavigationItem}
+  resetNavigationSettings={resetNavigationSettings}
+  choreScheduleSettings={choreScheduleSettings}
+  setChoreScheduleSettings={setChoreScheduleSettings}
+/>
 
     <AppointmentModal
       appointmentModalOpen={appointmentModalOpen}
