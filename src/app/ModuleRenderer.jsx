@@ -1,12 +1,12 @@
-
 import HomeView from '../modules/home/components/HomeView'
 import SettingsView from '../modules/settings/components/SettingsView'
+import PlanningModule from '../modules/planning/PlanningModule'
 
 function ModuleRenderer({
   section,
-  planningContent,
-  setSection,
+  planningTab,
   setPlanningTab,
+  setSection,
   navigationOrder,
   hiddenNavigationItems,
   moveNavigationItem,
@@ -15,38 +15,50 @@ function ModuleRenderer({
   choreScheduleSettings,
   setChoreScheduleSettings,
 }) {
-  if (section === 'Planning') {
-    return planningContent
-  }
-
-  if (section === 'Home') {
-    return (
-      <HomeView
-        setSection={setSection}
-        setPlanningTab={setPlanningTab}
-      />
-    )
-  }
-
-  if (section === 'Settings') {
-    return (
-      <SettingsView
-        navigationOrder={navigationOrder}
-        hiddenNavigationItems={hiddenNavigationItems}
-        moveNavigationItem={moveNavigationItem}
-        toggleNavigationItem={toggleNavigationItem}
-        resetNavigationSettings={resetNavigationSettings}
-        choreScheduleSettings={choreScheduleSettings}
-        setChoreScheduleSettings={setChoreScheduleSettings}
-      />
-    )
-  }
-
   return (
-    <div className="page-content">
-      <h2>{section}</h2>
-      <p>This section will be built as part of your app.</p>
-    </div>
+    <>
+      {/* Keep Planning mounted so its state survives navigation. */}
+      <div
+        style={{
+          display: section === 'Planning' ? 'block' : 'none',
+        }}
+      >
+        <PlanningModule
+          section={section}
+          planningTab={planningTab}
+          setPlanningTab={setPlanningTab}
+          choreScheduleSettings={choreScheduleSettings}
+        />
+      </div>
+
+      {section === 'Home' && (
+        <HomeView
+          setSection={setSection}
+          setPlanningTab={setPlanningTab}
+        />
+      )}
+
+      {section === 'Settings' && (
+        <SettingsView
+          navigationOrder={navigationOrder}
+          hiddenNavigationItems={hiddenNavigationItems}
+          moveNavigationItem={moveNavigationItem}
+          toggleNavigationItem={toggleNavigationItem}
+          resetNavigationSettings={resetNavigationSettings}
+          choreScheduleSettings={choreScheduleSettings}
+          setChoreScheduleSettings={setChoreScheduleSettings}
+        />
+      )}
+
+      {section !== 'Planning' &&
+        section !== 'Home' &&
+        section !== 'Settings' && (
+          <div className="page-content">
+            <h2>{section}</h2>
+            <p>This section will be built as part of your app.</p>
+          </div>
+        )}
+    </>
   )
 }
 
