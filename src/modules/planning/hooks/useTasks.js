@@ -14,7 +14,11 @@ import {
   isTaskDueOnDate,
 } from '../utils/taskUtils'
 
-export default function useTasks({ selectedDate, appointments }) {
+export default function useTasks({
+  selectedDate,
+  appointments,
+  choreScheduleSettings,
+}) {
   // Task storage
   const [tasks, setTasks] = useState(() =>
     readLocalStorage(STORAGE_KEYS.tasks, [])
@@ -49,25 +53,6 @@ export default function useTasks({ selectedDate, appointments }) {
 
   const [selectedTaskId, setSelectedTaskId] = useState(null)
 
-  // Chore scheduling preferences
-  const [choreScheduleSettings, setChoreScheduleSettings] = useState(() => {
-    const savedSettings = readLocalStorage(
-      STORAGE_KEYS.choreScheduleSettings,
-      null
-    )
-
-    return {
-      startTime: savedSettings?.startTime || '08:00',
-      endTime: savedSettings?.endTime || '20:00',
-    }
-  })
-
-  useEffect(() => {
-    writeLocalStorage(
-      STORAGE_KEYS.choreScheduleSettings,
-      choreScheduleSettings
-    )
-  }, [choreScheduleSettings])
 
   useEffect(() => {
     writeLocalStorage(STORAGE_KEYS.choreCategories, choreCategories)
@@ -445,7 +430,6 @@ export default function useTasks({ selectedDate, appointments }) {
     finishTaskTimer,
 
     choreScheduleSettings,
-    setChoreScheduleSettings,
 
     plannerDate,
     scheduledChoresForPlannerDate,

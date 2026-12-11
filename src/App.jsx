@@ -14,7 +14,7 @@ import Sidebar from './app/navigation/navigation/Sidebar'
 import AppLayout from "./app/layout/AppLayout";
 import useNavigation from './app/navigation/useNavigation'
 import ModuleRenderer from './app/ModuleRenderer'
-
+import useChoreScheduleSettings from './shared/hooks/useChoreScheduleSettings'
 
 
 
@@ -48,6 +48,10 @@ const {
   toggleNavigationItem,
   resetNavigationSettings,
 } = useNavigation()
+const {
+  choreScheduleSettings,
+  setChoreScheduleSettings,
+} = useChoreScheduleSettings()
 const {
   selectedDate,
   setSelectedDate,
@@ -156,13 +160,15 @@ const {
     addTask,
     startTaskTimer,
     finishTaskTimer,
-    choreScheduleSettings,
-    setChoreScheduleSettings,
     plannerDate,
     scheduledChoresForPlannerDate,
     dailyTasksForPlannerDate,
     toggleTaskForPlannerDate,
-  } = useTasks({ selectedDate, appointments })
+  } = useTasks({
+    selectedDate,
+    appointments,
+    choreScheduleSettings,
+  })
     const {
     handleAppointmentDragStart,
     handleChoreDragStart,
