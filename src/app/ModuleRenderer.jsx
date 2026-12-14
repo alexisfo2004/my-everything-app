@@ -1,20 +1,19 @@
+import { useState } from 'react'
 import HomeView from '../modules/home/components/HomeView'
 import SettingsView from '../modules/settings/components/SettingsView'
 import PlanningModule from '../modules/planning/PlanningModule'
 
 function ModuleRenderer({
-  section,
-  planningTab,
-  setPlanningTab,
-  setSection,
-  navigationOrder,
-  hiddenNavigationItems,
-  moveNavigationItem,
-  toggleNavigationItem,
-  resetNavigationSettings,
-  choreScheduleSettings,
-  setChoreScheduleSettings,
+  section, planningTab, setPlanningTab, setSection,
+  navigationOrder, hiddenNavigationItems, moveNavigationItem,
+  toggleNavigationItem, resetNavigationSettings,
+  choreScheduleSettings, setChoreScheduleSettings,
 }) {
+  const [homeTaskData, setHomeTaskData] = useState({
+    tasks: [],
+    toggleTaskForPlannerDate: null,
+  })
+
   return (
     <>
       {/* Keep Planning mounted so its state survives navigation. */}
@@ -23,20 +22,23 @@ function ModuleRenderer({
           display: section === 'Planning' ? 'block' : 'none',
         }}
       >
-        <PlanningModule
-          section={section}
-          planningTab={planningTab}
-          setPlanningTab={setPlanningTab}
-          choreScheduleSettings={choreScheduleSettings}
-        />
+       <PlanningModule
+  section={section}
+  planningTab={planningTab}
+  setPlanningTab={setPlanningTab}
+  choreScheduleSettings={choreScheduleSettings}
+  onTasksUpdate={setHomeTaskData}
+/>
       </div>
 
-      {section === 'Home' && (
-        <HomeView
-          setSection={setSection}
-          setPlanningTab={setPlanningTab}
-        />
-      )}
+    {section === 'Home' && (
+  <HomeView
+    setSection={setSection}
+    setPlanningTab={setPlanningTab}
+    tasks={homeTaskData.tasks}
+    toggleTaskForPlannerDate={homeTaskData.toggleTaskForPlannerDate}
+  />
+)}
 
       {section === 'Settings' && (
         <SettingsView

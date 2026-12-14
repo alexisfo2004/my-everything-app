@@ -1,4 +1,4 @@
-
+import { useEffect } from 'react'
 import DailyPlanner from './components/DailyPlanner'
 import MonthlyCalendar from './components/MonthlyCalendar'
 import AppointmentModal from './components/AppointmentModal'
@@ -15,6 +15,7 @@ export default function PlanningModule({
   planningTab,
   setPlanningTab,
   choreScheduleSettings,
+  onTasksUpdate,
 }) {
   function addDiagnostic(message, details = {}) {
     const detailText = Object.keys(details).length
@@ -137,6 +138,14 @@ export default function PlanningModule({
     appointments,
     choreScheduleSettings,
   })
+    useEffect(() => {
+    if (onTasksUpdate) {
+      onTasksUpdate({
+        tasks,
+        toggleTaskForPlannerDate,
+      })
+    }
+  }, [tasks, toggleTaskForPlannerDate, onTasksUpdate])
 
   const {
     handleAppointmentDragStart,

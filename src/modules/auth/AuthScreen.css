@@ -1,0 +1,177 @@
+
+.auth-page {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 100vh;
+  padding: 24px;
+  background: #f7f6f2;
+}
+
+.auth-card {
+  width: 100%;
+  max-width: 440px;
+  padding: 42px;
+  border: 1px solid #e8e3da;
+  border-radius: 18px;
+  background: #fff;
+  box-shadow: 0 8px 30px rgba(60, 55, 45, 0.06);
+}
+
+.auth-brand {
+  margin-bottom: 38px;
+  text-align: center;
+}
+
+.auth-brand h1 {
+  margin: 0;
+  color: #41473d;
+  font-size: 34px;
+  font-weight: 700;
+  letter-spacing: -1px;
+}
+
+.auth-brand p {
+  margin: 9px 0 0;
+  color: #85877d;
+  font-size: 13px;
+}
+
+.auth-heading {
+  margin-bottom: 28px;
+}
+
+.auth-heading h2 {
+  margin: 0 0 9px;
+  color: #41473d;
+  font-size: 25px;
+  font-weight: 600;
+}
+
+.auth-heading p {
+  margin: 0;
+  color: #85877d;
+  font-size: 14px;
+  line-height: 1.5;
+}
+
+.auth-field {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin-bottom: 19px;
+  color: #51564c;
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.auth-field input {
+  width: 100%;
+  padding: 13px 14px;
+  border: 1px solid #deddd5;
+  border-radius: 8px;
+  background: #fff;
+  color: #292d28;
+  font: inherit;
+  font-size: 14px;
+}
+
+.auth-field input:focus {
+  outline: 2px solid #aab69d;
+  border-color: #849477;
+}
+
+.auth-submit {
+  width: 100%;
+  margin-top: 8px;
+  padding: 14px;
+  border: none;
+  border-radius: 8px;
+  background: #78896d;
+  color: #fff;
+  font-size: 14px;
+  font-weight: 600;
+}
+
+.auth-submit:hover {
+  background: #65775b;
+}
+
+.auth-submit:disabled {
+  opacity: 0.65;
+  cursor: not-allowed;
+}
+
+.auth-error,
+.auth-message {
+  margin: 0 0 16px;
+  font-size: 13px;
+  line-height: 1.5;
+}
+
+.auth-error {
+  color: #b35e58;
+}
+
+.auth-message {
+  color: #65775b;
+}
+
+.auth-switch {
+  margin-top: 26px;
+  color: #85877d;
+  font-size: 13px;
+  text-align: center;
+}
+
+.auth-switch button {
+  padding: 0;
+  border: none;
+  background: transparent;
+  color: #65775b;
+  font-size: inherit;
+  font-weight: 600;
+}
+
+.auth-switch button:hover {
+  text-decoration: underline;
+}
+
+@media (max-width: 480px) {
+  .auth-card {
+    padding: 30px 22px;
+  }
+
+  .auth-brand {
+    margin-bottom: 30px;
+  }
+}
+
+.auth-forgot-password {
+  display: flex;
+  justify-content: flex-end;
+  margin-top: -10px;
+  margin-bottom: 20px;
+}
+
+.auth-forgot-password button {
+  padding: 2px 0;
+  border: none;
+  background: none;
+  color: #78896d;
+  font-family: inherit;
+  font-size: 12px;
+  font-weight: 500;
+  cursor: pointer;
+  transition: color 0.2s ease;
+}
+
+.auth-forgot-password button:hover {
+  color: #41473d;
+  text-decoration: underline;
+}
+
+.auth-forgot-password button:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}

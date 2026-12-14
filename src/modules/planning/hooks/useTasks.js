@@ -354,8 +354,8 @@ export default function useTasks({
     )
   }
 
-  // Complete or uncomplete a task on the selected planner date
-  function toggleTaskForPlannerDate(task) {
+  // Complete or uncomplete a task on a specific date
+  function toggleTaskForPlannerDate(task, dateString = plannerDate) {
     setTasks((currentTasks) =>
       currentTasks.map((item) => {
         if (item.id !== task.id) return item
@@ -368,13 +368,13 @@ export default function useTasks({
         }
 
         const completedDates = item.completedDates || []
-        const alreadyCompleted = completedDates.includes(plannerDate)
+        const alreadyCompleted = completedDates.includes(dateString)
 
         return {
           ...item,
           completedDates: alreadyCompleted
-            ? completedDates.filter((date) => date !== plannerDate)
-            : [...completedDates, plannerDate],
+            ? completedDates.filter((date) => date !== dateString)
+            : [...completedDates, dateString],
         }
       })
     )

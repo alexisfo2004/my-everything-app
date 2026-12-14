@@ -1,4 +1,7 @@
+import useAuth from '../../../shared/contexts/useAuth.js'
+
 export default function SettingsView({
+
   navigationOrder,
   hiddenNavigationItems,
   moveNavigationItem,
@@ -7,6 +10,7 @@ export default function SettingsView({
   choreScheduleSettings,
   setChoreScheduleSettings,
 }) {
+  const { signOut } = useAuth()
   const visibleNavigationItems = navigationOrder.filter(
     (item) => !hiddenNavigationItems.includes(item)
   )
@@ -169,6 +173,33 @@ export default function SettingsView({
               <p className="task-field-hint">
                 Your settings save automatically.
               </p>
+            </div>
+          </section>
+                    <section className="settings-card">
+            <div className="settings-card-heading">
+              <div>
+                <h3>Sign Out</h3>
+                <p>
+                  Sign out of your Hearthside account on this device.
+                </p>
+              </div>
+            </div>
+
+            <div className="settings-card-actions">
+              <button
+                type="button"
+                className="secondary-button"
+                onClick={async () => {
+                  try {
+                    await signOut()
+                  } catch (error) {
+                    console.error('Unable to sign out:', error)
+                    alert('Unable to sign out. Please try again.')
+                  }
+                }}
+              >
+                Sign Out
+              </button>
             </div>
           </section>
         </div>

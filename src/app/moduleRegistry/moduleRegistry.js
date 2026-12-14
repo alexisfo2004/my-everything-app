@@ -5,15 +5,16 @@
  * Module implementations and their internal state remain in their own
  * feature folders; this file must not become a place for feature logic.
  */
+
 export const MODULES = [
   { id: 'home', label: 'Home', defaultVisible: true },
   { id: 'planning', label: 'Planning', defaultVisible: true },
-  { id: 'bible-study', label: 'Bible & Study', defaultVisible: true },
-  { id: 'books-reading', label: 'Books & Reading', defaultVisible: true },
-  { id: 'journal-notes', label: 'Journal & Notes', defaultVisible: true },
   { id: 'kitchen', label: 'Kitchen', defaultVisible: true },
+  { id: 'school-education', label: 'School & Education', defaultVisible: true },
+  { id: 'journal-notes', label: 'Journal & Notes', defaultVisible: true },
   { id: 'household', label: 'Household', defaultVisible: true },
 ]
+
 
 /** Labels used by the existing navigation and saved preferences. */
 export const MODULE_LABELS = MODULES.map((module) => module.label)

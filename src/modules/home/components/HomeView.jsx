@@ -1,79 +1,102 @@
 
-export default function HomeView({ setSection, setPlanningTab }) {
+import {
+  getTodayDateString,
+  isTaskDueOnDate,
+} from '../../planning/utils/taskUtils'
+
+
+export default function HomeView({
+  setSection,
+  setPlanningTab,
+  tasks = [],
+  toggleTaskForPlannerDate,
+}) {
+  
+  const todayDate = getTodayDateString()
+
+
+  const todaysTasks = tasks.filter(
+    (task) =>
+      task.type !== 'chore' &&
+      isTaskDueOnDate(task, todayDate)
+  )
+
   return (
     <div className="page-content home-dashboard">
-      <section
-        className="home-verse home-clickable-card"
-        onClick={() => setSection('Bible & Study')}
-      >
-        <p className="eyebrow">DAILY SCRIPTURE</p>
-        <h2>Be still, and know that I am God.</h2>
-        <p>Psalm 46:10 KJV</p>
+      <section className="home-verse">
+        <p className="eyebrow">DAILY ENCOURAGEMENT</p>
+        <h2>Your daily encouragement will appear here.</h2>
+        <p>A little inspiration for your home and family.</p>
       </section>
 
-      <section className="home-overview">
-        <h2>Today's Overview</h2>
+      <div className="home-overview-grid">
+        <section
+          className="home-overview-card"
+          onClick={() => {
+            setSection('Planning')
+            setPlanningTab('Tasks')
+          }}
+        >
+          <h3>Important To-Dos</h3>
 
-        <div className="home-overview-grid">
-          <div className="home-overview-card">
-            <h3>Important To-Dos</h3>
-            <p>Your important tasks will appear here.</p>
-            <p
-              className="home-card-link"
-              onClick={() => {
-                setSection('Planning')
-                setPlanningTab('Tasks')
-              }}
-            >
-              View all tasks →
-            </p>
-          </div>
+          {todaysTasks.length === 0 ? (
+            <p>You're all caught up! No to-dos scheduled for today.</p>
+          ) : (
+            <div className="home-task-list">
+              {todaysTasks.map((task) => {
+                const isRecurring =
+                  task.repeat && task.repeat !== 'Does not repeat'
 
-          <div
-            className="home-overview-card home-clickable-card"
-            onClick={() => {
-              setSection('Planning')
-              setPlanningTab('Daily Planner')
-            }}
-          >
-            <h3>Appointments</h3>
-            <p>Your upcoming appointments will appear here.</p>
-          </div>
-        </div>
-      </section>
+                const isCompleted = isRecurring
+                  ? (task.completedDates || []).includes(todayDate)
+                  : Boolean(task.completed)
 
-      <section className="home-mini-planner">
-        <h2>Today's Schedule</h2>
-        <p className="home-planner-description">
-          See your available time at a glance.
-        </p>
+                return (
+                  <label
+                    className="home-task-item"
+                    key={task.id}
+                    onClick={(event) => event.stopPropagation()}
+                  >
+                    <input
+                      type="checkbox"
+                      checked={isCompleted}
+                      disabled={!toggleTaskForPlannerDate}
+                      onChange={() =>
+                        toggleTaskForPlannerDate(task, todayDate)
+                      }
+                    />
+                    <span>{task.title}</span>
+                  </label>
+                )
+              })}
+            </div>
+          )}
+        </section>
 
-        <div className="mini-timeline">
-          {Array.from({ length: 16 }, (_, index) => {
-            const hour = index + 6
+        <section
+          className="home-overview-card home-clickable-card"
+          onClick={() => {
+            setSection('Planning')
+            setPlanningTab('Daily Planner')
+          }}
+        >
+          <h3>Appointments</h3>
+          <p>Your upcoming appointments will appear here.</p>
+        </section>
 
-            return (
-              <div className="mini-time-row" key={hour}>
-                <span className="mini-time-label">
-                  {hour === 12
-                    ? '12 PM'
-                    : hour > 12
-                      ? `${hour - 12} PM`
-                      : `${hour} AM`}
-                </span>
+        <section
+          className="home-overview-card home-clickable-card"
+          onClick={() => setSection('Kitchen')}
+        >
+          <h3>Today's Meal</h3>
+          <p>Your planned meal will appear here.</p>
+        </section>
 
-                <div
-                  className="mini-time-slot available"
-                  onClick={() => {
-                    setSection('Planning')
-                    setPlanningTab('Daily Planner')
-                  }}
-                />
-              </div>
-            )
-          })}
-        </div>
-      </section>
+        <section className="home-overview-card">
+          <h3>Family Requests</h3>
+          <p>Family requests will appear here.</p>
+        </section>
+      </div>
     </div>
   )
 }

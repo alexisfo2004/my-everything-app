@@ -44,10 +44,10 @@ export default function Sidebar({
           </button>
         )}
 
-        <div className="app-brand">
-          <h1>My Home</h1>
-          <p>Everything in one place</p>
-        </div>
+       <div className="app-brand">
+  <h1>Hearthside</h1>
+  <p>Everything in one place</p>
+</div>
 
         <nav className="main-navigation">
           {navigationOrder
