@@ -105,3 +105,28 @@ export async function revokeInvitation(invitationId) {
     }),
   )
 }
+
+
+// Household member management. Authorization is enforced by the database RPCs.
+export async function updateHouseholdMemberType(householdId, memberUserId, memberType) {
+  return unwrap(await supabase.rpc('update_household_member_type', {
+    p_household_id: householdId,
+    p_member_user_id: memberUserId,
+    p_member_type: memberType,
+  }))
+}
+
+export async function setHouseholdManager(householdId, memberUserId, makeManager) {
+  return unwrap(await supabase.rpc('set_household_manager', {
+    p_household_id: householdId,
+    p_member_user_id: memberUserId,
+    p_make_manager: makeManager,
+  }))
+}
+
+export async function removeHouseholdMember(householdId, memberUserId) {
+  return unwrap(await supabase.rpc('remove_household_member', {
+    p_household_id: householdId,
+    p_member_user_id: memberUserId,
+  }))
+}

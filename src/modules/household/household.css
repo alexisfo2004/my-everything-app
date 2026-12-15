@@ -16,3 +16,39 @@
 .hh-secret { word-break: break-all; font-size: 15px; color: #41473d; }
 .hh-join { display: flex; flex-direction: column; gap: 16px; }
 .hh-join-block { display: flex; flex-direction: column; gap: 8px; }
+
+
+.hh-member-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: end;
+  gap: 8px;
+  width: 100%;
+  padding: 8px 0 4px;
+}
+
+.hh-member-type {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  min-width: 130px;
+}
+
+.hh-member-type .hh-input {
+  min-width: 130px;
+}
+
+.hh-btn-danger {
+  color: #a3332b;
+  border-color: #dfc1bc;
+}
+
+@media (max-width: 520px) {
+  .hh-member-actions {
+    align-items: stretch;
+  }
+
+  .hh-member-actions .hh-btn {
+    flex: 1 1 auto;
+  }
+}

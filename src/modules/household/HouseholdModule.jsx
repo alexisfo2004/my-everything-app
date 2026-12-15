@@ -9,6 +9,9 @@ import {
   listHouseholdInvitations,
   listHouseholdMembers,
   revokeInvitation,
+  updateHouseholdMemberType,
+  setHouseholdManager,
+  removeHouseholdMember,
 } from '../../data/invitations.js'
 import JoinPanel from './JoinPanel.jsx'
 import './household.css'
@@ -186,6 +189,77 @@ export default function HouseholdModule() {
               <span className="hh-muted">
                 {roleLabel(m.role)} · {m.member_type === 'child' ? 'Child' : 'Adult'}
               </span>
+
+              {isManager && m.role === 'member' && (
+                <div className="hh-member-actions">
+                  <label className="hh-member-type">
+                    <span className="hh-muted">Member type</span>
+                    <select
+                      className="hh-input"
+                      value={m.member_type}
+                      disabled={busy}
+                      onChange={(event) =>
+                        run(() => updateHouseholdMemberType(
+                          selectedId,
+                          m.user_id,
+                          event.target.value,
+                        ))
+                      }
+                    >
+                      <option value="adult">Adult</option>
+                      <option value="child">Child</option>
+                    </select>
+                  </label>
+
+                  {current.role === 'owner' && m.member_type === 'adult' && (
+                    <button
+                      className="hh-btn"
+                      disabled={busy}
+                      onClick={() => {
+                        if (window.confirm(
+                          `Appoint ${m.display_name || 'this member'} as the additional household manager?`
+                        )) {
+                          run(() => setHouseholdManager(selectedId, m.user_id, true))
+                        }
+                      }}
+                    >
+                      Make manager
+                    </button>
+                  )}
+
+                  <button
+                    className="hh-btn hh-btn-danger"
+                    disabled={busy}
+                    onClick={() => {
+                      if (window.confirm(
+                        `Remove ${m.display_name || 'this member'} from this household? Their account will not be deleted.`
+                      )) {
+                        run(() => removeHouseholdMember(selectedId, m.user_id))
+                      }
+                    }}
+                  >
+                    Remove member
+                  </button>
+                </div>
+              )}
+
+              {isManager && current.role === 'owner' && m.role === 'manager' && (
+                <div className="hh-member-actions">
+                  <button
+                    className="hh-btn"
+                    disabled={busy}
+                    onClick={() => {
+                      if (window.confirm(
+                        `Demote ${m.display_name || 'the additional manager'} to a regular member?`
+                      )) {
+                        run(() => setHouseholdManager(selectedId, m.user_id, false))
+                      }
+                    }}
+                  >
+                    Demote manager
+                  </button>
+                </div>
+              )}
             </li>
           ))}
         </ul>
