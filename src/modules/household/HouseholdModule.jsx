@@ -1,11 +1,11 @@
 import { useEffect, useState } from 'react'
 import useAuth from '../../shared/contexts/useAuth.js'
+import useHousehold from '../../shared/contexts/useHousehold.js'
 import {
   buildInviteUrl,
   createCodeInvitation,
   createHousehold,
   createLinkInvitation,
-  getMyMemberships,
   listHouseholdInvitations,
   listHouseholdMembers,
   revokeInvitation,
@@ -28,11 +28,18 @@ function formatDate(value) {
 
 export default function HouseholdModule() {
   const { user } = useAuth()
-  const [memberships, setMemberships] = useState([])
-  const [selectedId, setSelectedId] = useState(null)
+  const {
+    memberships,
+    activeHouseholdId,
+    activeMembership,
+    loading,
+    error: householdError,
+    selectHousehold,
+    refreshHouseholds,
+  } = useHousehold()
+
   const [members, setMembers] = useState([])
   const [invitations, setInvitations] = useState([])
-  const [loading, setLoading] = useState(true)
   const [error, setError] = useState('')
   const [refreshKey, setRefreshKey] = useState(0)
   const [householdName, setHouseholdName] = useState('')
@@ -40,35 +47,15 @@ export default function HouseholdModule() {
   const [created, setCreated] = useState(null)
   const [busy, setBusy] = useState(false)
 
-  const current = memberships.find((m) => m.household_id === selectedId) ?? null
+  const current = activeMembership
+  const selectedId = activeHouseholdId
   const isManager = Boolean(current) && current.role !== 'member'
 
   useEffect(() => {
-    let active = true
-    getMyMemberships(user.id)
-      .then((rows) => {
-        if (!active) return
-        setMemberships(rows)
-        setSelectedId((previous) =>
-          previous && rows.some((r) => r.household_id === previous)
-            ? previous
-            : rows[0]?.household_id ?? null,
-        )
-        setLoading(false)
-      })
-      .catch((err) => {
-        if (!active) return
-        setError(err.message ?? 'Unable to load your households.')
-        setLoading(false)
-      })
-    return () => {
-      active = false
-    }
-  }, [refreshKey, user.id])
-
-  useEffect(() => {
     if (!selectedId) return undefined
+
     let active = true
+
     Promise.all([
       listHouseholdMembers(selectedId),
       isManager ? listHouseholdInvitations(selectedId) : Promise.resolve([]),
@@ -77,10 +64,12 @@ export default function HouseholdModule() {
         if (!active) return
         setMembers(memberRows)
         setInvitations(invitationRows)
+        setError('')
       })
       .catch((err) => {
         if (active) setError(err.message ?? 'Unable to load household details.')
       })
+
     return () => {
       active = false
     }
@@ -91,11 +80,33 @@ export default function HouseholdModule() {
   async function run(action) {
     setBusy(true)
     setError('')
+
     try {
       await action()
       refresh()
+      await refreshHouseholds()
     } catch (err) {
       setError(err.message ?? 'Something went wrong.')
+    } finally {
+      setBusy(false)
+    }
+  }
+
+  async function handleCreateHousehold() {
+    setBusy(true)
+    setError('')
+
+    try {
+      await createHousehold(householdName.trim())
+      setHouseholdName('')
+      const rows = await refreshHouseholds()
+      if (rows.length) {
+        const newest = rows[0]
+        selectHousehold(newest.household_id)
+      }
+      refresh()
+    } catch (err) {
+      setError(err.message ?? 'Unable to create your household.')
     } finally {
       setBusy(false)
     }
@@ -107,6 +118,7 @@ export default function HouseholdModule() {
         method === 'code'
           ? await createCodeInvitation(selectedId, inviteType)
           : await createLinkInvitation(selectedId, inviteType)
+
       setCreated({
         method,
         value: method === 'code' ? result.secret : buildInviteUrl(result.secret),
@@ -123,17 +135,16 @@ export default function HouseholdModule() {
     return (
       <div className="page-content hh-page">
         <h2>Household</h2>
-        {error && <p className="hh-error" role="alert">{error}</p>}
+        {(error || householdError) && (
+          <p className="hh-error" role="alert">{error || householdError}</p>
+        )}
         <section className="hh-card">
           <h3>Create your household</h3>
           <form
             className="hh-row"
             onSubmit={(event) => {
               event.preventDefault()
-              run(async () => {
-                await createHousehold(householdName.trim())
-                setHouseholdName('')
-              })
+              handleCreateHousehold()
             }}
           >
             <input
@@ -150,7 +161,10 @@ export default function HouseholdModule() {
         </section>
         <section className="hh-card">
           <h3>Join an existing household</h3>
-          <JoinPanel onJoined={refresh} />
+          <JoinPanel onJoined={async () => {
+            await refreshHouseholds()
+            refresh()
+          }} />
         </section>
       </div>
     )
@@ -159,49 +173,54 @@ export default function HouseholdModule() {
   return (
     <div className="page-content hh-page">
       <h2>{current.households?.name ?? 'Household'}</h2>
+
       {memberships.length > 1 && (
         <select
           className="hh-input"
           value={selectedId}
           onChange={(event) => {
-            setSelectedId(event.target.value)
+            selectHousehold(event.target.value)
             setCreated(null)
+            setError('')
           }}
         >
-          {memberships.map((m) => (
-            <option key={m.household_id} value={m.household_id}>
-              {m.households?.name ?? 'Household'}
+          {memberships.map((membership) => (
+            <option key={membership.household_id} value={membership.household_id}>
+              {membership.households?.name ?? 'Household'}
             </option>
           ))}
         </select>
       )}
-      {error && <p className="hh-error" role="alert">{error}</p>}
+
+      {(error || householdError) && (
+        <p className="hh-error" role="alert">{error || householdError}</p>
+      )}
 
       <section className="hh-card">
         <h3>Members</h3>
         <ul className="hh-list">
-          {members.map((m) => (
-            <li key={m.user_id} className="hh-list-item">
+          {members.map((member) => (
+            <li key={member.user_id} className="hh-list-item">
               <span>
-                {m.display_name || 'Household member'}
-                {m.user_id === user?.id ? ' (you)' : ''}
+                {member.display_name || 'Household member'}
+                {member.user_id === user?.id ? ' (you)' : ''}
               </span>
               <span className="hh-muted">
-                {roleLabel(m.role)} · {m.member_type === 'child' ? 'Child' : 'Adult'}
+                {roleLabel(member.role)} · {member.member_type === 'child' ? 'Child' : 'Adult'}
               </span>
 
-              {isManager && m.role === 'member' && (
+              {isManager && member.role === 'member' && (
                 <div className="hh-member-actions">
                   <label className="hh-member-type">
                     <span className="hh-muted">Member type</span>
                     <select
                       className="hh-input"
-                      value={m.member_type}
+                      value={member.member_type}
                       disabled={busy}
                       onChange={(event) =>
                         run(() => updateHouseholdMemberType(
                           selectedId,
-                          m.user_id,
+                          member.user_id,
                           event.target.value,
                         ))
                       }
@@ -211,15 +230,15 @@ export default function HouseholdModule() {
                     </select>
                   </label>
 
-                  {current.role === 'owner' && m.member_type === 'adult' && (
+                  {current.role === 'owner' && member.member_type === 'adult' && (
                     <button
                       className="hh-btn"
                       disabled={busy}
                       onClick={() => {
                         if (window.confirm(
-                          `Appoint ${m.display_name || 'this member'} as the additional household manager?`
+                          `Appoint ${member.display_name || 'this member'} as the additional household manager?`
                         )) {
-                          run(() => setHouseholdManager(selectedId, m.user_id, true))
+                          run(() => setHouseholdManager(selectedId, member.user_id, true))
                         }
                       }}
                     >
@@ -232,9 +251,9 @@ export default function HouseholdModule() {
                     disabled={busy}
                     onClick={() => {
                       if (window.confirm(
-                        `Remove ${m.display_name || 'this member'} from this household? Their account will not be deleted.`
+                        `Remove ${member.display_name || 'this member'} from this household? Their account will not be deleted.`
                       )) {
-                        run(() => removeHouseholdMember(selectedId, m.user_id))
+                        run(() => removeHouseholdMember(selectedId, member.user_id))
                       }
                     }}
                   >
@@ -243,16 +262,16 @@ export default function HouseholdModule() {
                 </div>
               )}
 
-              {isManager && current.role === 'owner' && m.role === 'manager' && (
+              {isManager && current.role === 'owner' && member.role === 'manager' && (
                 <div className="hh-member-actions">
                   <button
                     className="hh-btn"
                     disabled={busy}
                     onClick={() => {
                       if (window.confirm(
-                        `Demote ${m.display_name || 'the additional manager'} to a regular member?`
+                        `Demote ${member.display_name || 'the additional manager'} to a regular member?`
                       )) {
-                        run(() => setHouseholdManager(selectedId, m.user_id, false))
+                        run(() => setHouseholdManager(selectedId, member.user_id, false))
                       }
                     }}
                   >
@@ -305,19 +324,21 @@ export default function HouseholdModule() {
             <p className="hh-muted">No invitations yet.</p>
           ) : (
             <ul className="hh-list">
-              {invitations.map((inv) => (
-                <li key={inv.id} className="hh-list-item">
+              {invitations.map((invitation) => (
+                <li key={invitation.id} className="hh-list-item">
                   <span>
-                    {inv.invitation_method} · {inv.member_type} · {inv.status}
+                    {invitation.invitation_method} · {invitation.member_type} · {invitation.status}
                   </span>
                   <span className="hh-muted">
-                    {inv.status === 'pending' ? `expires ${formatDate(inv.expires_at)}` : formatDate(inv.created_at)}
+                    {invitation.status === 'pending'
+                      ? `expires ${formatDate(invitation.expires_at)}`
+                      : formatDate(invitation.created_at)}
                   </span>
-                  {inv.status === 'pending' && (
+                  {invitation.status === 'pending' && (
                     <button
                       className="hh-btn"
                       disabled={busy}
-                      onClick={() => run(() => revokeInvitation(inv.id))}
+                      onClick={() => run(() => revokeInvitation(invitation.id))}
                     >
                       Revoke
                     </button>
