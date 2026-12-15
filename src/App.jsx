@@ -2,6 +2,7 @@
 import './App.css'
 import useAuth from './shared/contexts/useAuth.js'
 import ResetPasswordScreen from './modules/auth/ResetPasswordScreen'
+import JoinHouseholdScreen from './modules/household/JoinHouseholdScreen'
 
 import AuthScreen from './modules/auth/AuthScreen'
 import Sidebar from './app/navigation/navigation/Sidebar'
@@ -52,6 +53,11 @@ function App() {
 
   if (!session) {
     return <AuthScreen />
+  }
+
+  if (window.location.pathname === '/join-household') {
+    const joinToken = new URLSearchParams(window.location.search).get('token') ?? ''
+    return <JoinHouseholdScreen token={joinToken} />
   }
 
   return (

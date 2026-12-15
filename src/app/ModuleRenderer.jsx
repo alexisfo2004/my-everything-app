@@ -2,6 +2,7 @@ import { useState } from 'react'
 import HomeView from '../modules/home/components/HomeView'
 import SettingsView from '../modules/settings/components/SettingsView'
 import PlanningModule from '../modules/planning/PlanningModule'
+import HouseholdModule from '../modules/household/HouseholdModule'
 
 function ModuleRenderer({
   section, planningTab, setPlanningTab, setSection,
@@ -52,9 +53,12 @@ function ModuleRenderer({
         />
       )}
 
+      {section === 'Household' && <HouseholdModule />}
+
       {section !== 'Planning' &&
         section !== 'Home' &&
-        section !== 'Settings' && (
+        section !== 'Settings' &&
+        section !== 'Household' && (
           <div className="page-content">
             <h2>{section}</h2>
             <p>This section will be built as part of your app.</p>
